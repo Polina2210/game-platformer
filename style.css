@@ -1,0 +1,251 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+}
+
+body {
+    background: #e2caa5;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Montserrat', 'Courier New', monospace;
+    padding: 20px;
+}
+
+.game-container {
+    position: relative;
+    border-radius: 20px;
+    display: inline-block;
+}
+
+#gameCanvas {
+    display: block;
+    border-radius: 20px;
+    cursor: pointer;
+    background: linear-gradient(180deg, #87CEEB 0%, #98D8E8 100%);
+    box-shadow: 0 0 0 1px rgba(255,255,255,0.3), 0 0 0 6px rgba(0,0,0,0.2);
+}
+
+.ui-overlay {
+    position: absolute;
+    top: 20px;
+    left: 0;
+    right: 0;
+    pointer-events: none;
+    text-align: center;
+}
+
+.ui-panel {
+    background: #603517;
+    border-radius: 15px;
+    padding: 10px 20px;
+    display: inline-flex;
+    gap: 30px;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid #d4a15a;
+    box-shadow: none;
+    backdrop-filter: none;
+    margin: 0 auto;
+}
+
+.ui-section {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: white;
+    font-weight: bold;
+    font-size: 18px;
+    text-shadow: 2px 2px 0 rgba(0,0,0,0.5);
+}
+
+.ui-label {
+    font-size: 14px;
+    opacity: 0.9;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.health-bar {
+    width: 100px;
+    height: 20px;
+    background: rgba(0,0,0,0.5);
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.3);
+}
+
+.health-fill {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, #ff6b6b, #ff4444);
+    transition: width 0.2s ease;
+    border-radius: 10px;
+}
+
+.health-text, .score-value, .level-value {
+    background: rgba(0,0,0,0.5);
+    padding: 6px 6px;
+    border-radius: 50%;
+    font-weight: bold;
+    min-width: 36px;
+    height: 36px;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 1;
+}
+
+.score-value {
+    background: rgba(218, 165, 32, 0.8);
+    color: #ffffff;
+}
+
+.health-text {
+    background: rgba(220, 20, 60, 0.7);
+}
+
+.level-value {
+    background: rgba(52, 152, 219, 0.7);
+}
+
+.controls-info {
+    display: none;
+}
+
+.message-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.8);
+    backdrop-filter: blur(8px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 20px;
+    z-index: 100;
+    animation: fadeIn 0.3s ease;
+}
+
+.message-overlay.hidden {
+    display: none;
+}
+
+.message-content {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    padding: 40px;
+    border-radius: 30px;
+    text-align: center;
+    color: white;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    border: 2px solid gold;
+    animation: slideIn 0.3s ease;
+}
+
+.message-content h2 {
+    font-size: 48px;
+    margin-bottom: 20px;
+    text-shadow: 3px 3px 0 rgba(0,0,0,0.3);
+    font-family: 'Montserrat', sans-serif;
+}
+
+.message-content p {
+    font-size: 20px;
+    margin-bottom: 30px;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.message-btn {
+    background: gold;
+    color: #333;
+    border: none;
+    padding: 12px 30px;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    font-family: 'Montserrat', 'Courier New', monospace;
+}
+
+.message-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 768px) {
+    .ui-panel {
+        padding: 5px 10px;
+        gap: 15px;
+    }
+    
+    .ui-section {
+        font-size: 12px;
+    }
+    
+    .health-bar {
+        width: 60px;
+        height: 15px;
+    }
+    
+    .health-text, .score-value, .level-value {
+        min-width: 28px;
+        height: 28px;
+        font-size: 12px;
+        padding: 4px;
+    }
+    
+    .ui-label {
+        font-size: 11px;
+    }
+}
+
+/* Информационная панель о нейросети */
+.info-panel {
+    position: fixed;
+    bottom: 10px;
+    left: 10px;
+    font-family: 'Montserrat', monospace;
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    background: rgba(0,0,0,0.7);
+    padding: 4px 10px;
+    border-radius: 15px;
+    z-index: 1000;
+    pointer-events: none;
+    backdrop-filter: blur(4px);
+}
+
+@media (max-width: 768px) {
+    .info-panel {
+        font-size: 8px;
+        bottom: 5px;
+        left: 5px;
+    }
+}

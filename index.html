@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Pixel Jumper - Платформер</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<div class="info-panel">
+        🤖 Создано c помощью нейросети DeepSeek | ⏱️ Неделя 
+    </div>
+
+<body>
+    <div class="game-container">
+        <canvas id="gameCanvas" width="1080" height="607"></canvas>
+        
+        <div class="ui-overlay">
+            <div class="ui-panel">
+                <div class="ui-section">
+                    <div class="ui-label">❤️ Здоровье</div>
+                    <div class="health-bar">
+                        <div class="health-fill" id="healthFill"></div>
+                    </div>
+                    <div class="health-text" id="healthText">3</div>
+                </div>
+                
+                <div class="ui-section">
+                    <div class="ui-label">🪙 Монеты</div>
+                    <div class="score-value" id="scoreValue">0</div>
+                </div>
+                
+                <div class="ui-section">
+                    <div class="ui-label">⭐ Уровень</div>
+                    <div class="level-value" id="levelValue">1</div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="messageOverlay" class="message-overlay hidden">
+            <div class="message-content">
+                <h2 id="messageTitle"></h2>
+                <p id="messageText"></p>
+                <button id="messageButton" class="message-btn">Продолжить</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="js/InputHandler.js"></script>
+    <script src="js/Collision.js"></script>
+    <script src="js/ImageLoader.js"></script>
+    <script src="js/SoundManager.js"></script>
+    <script src="js/Platform.js"></script>
+    <script src="js/Coin.js"></script>
+    <script src="js/Enemy.js"></script>
+    <script src="js/Flag.js"></script>
+    <script src="js/Player.js"></script>
+    <script src="js/Game.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
